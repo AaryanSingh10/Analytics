@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>MailPilot AI Settings</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup">
+    <header class="popup-header">
+      <div class="popup-logo">✨ MailPilot AI</div>
+      <div class="popup-subtitle">Gmail Copilot Settings</div>
+    </header>
+
+    <main class="popup-body">
+      <label class="popup-label" for="apiBaseUrl">Backend API URL</label>
+      <input id="apiBaseUrl" class="popup-input" type="text" placeholder="http://localhost:8000" />
+      <p class="popup-hint">Point this at your local backend or your deployed Render URL.</p>
+
+      <label class="popup-label" for="defaultTone">Default Tone</label>
+      <select id="defaultTone" class="popup-input">
+        <option value="professional">Professional</option>
+        <option value="friendly">Friendly</option>
+        <option value="formal">Formal</option>
+        <option value="short">Short</option>
+      </select>
+
+      <label class="popup-label" for="defaultLength">Default Length</label>
+      <select id="defaultLength" class="popup-input">
+        <option value="short">Short</option>
+        <option value="medium">Medium</option>
+        <option value="detailed">Detailed</option>
+      </select>
+
+      <div class="popup-status-row">
+        <span id="connectionDot" class="popup-dot"></span>
+        <span id="connectionText">Checking backend...</span>
+      </div>
+
+      <button id="saveBtn" class="popup-save-btn">Save Settings</button>
+      <div id="saveConfirm" class="popup-save-confirm" hidden>Saved ✓</div>
+    </main>
+
+    <footer class="popup-footer">
+      <span>MailPilot AI v1.0.0</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

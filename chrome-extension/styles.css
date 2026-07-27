@@ -1,0 +1,121 @@
+/* MailPilot AI — injected Gmail toolbar styles */
+
+.mailpilot-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 10px 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #1b1230 0%, #23163f 100%);
+  border: 1px solid rgba(168, 122, 255, 0.35);
+  box-shadow: 0 4px 18px rgba(88, 28, 176, 0.18);
+  font-family: "Google Sans", Roboto, Arial, sans-serif;
+  font-size: 12.5px;
+  color: #f1eaff;
+  max-width: 640px;
+}
+
+.mailpilot-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.mailpilot-select {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f1eaff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.mailpilot-select:hover {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.mailpilot-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f1eaff;
+  transition: transform 0.12s ease, background 0.12s ease, opacity 0.12s ease;
+}
+
+.mailpilot-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.16);
+  transform: translateY(-1px);
+}
+
+.mailpilot-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.mailpilot-btn-primary {
+  background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+  box-shadow: 0 2px 10px rgba(124, 58, 237, 0.45);
+}
+
+.mailpilot-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #9a6bff 0%, #7274f5 100%);
+}
+
+.mailpilot-status {
+  min-height: 14px;
+  font-size: 11.5px;
+  color: #c9b8ff;
+}
+
+.mailpilot-status-error {
+  color: #ff9b9b;
+}
+
+.mailpilot-panel {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  padding: 10px 12px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.mailpilot-panel-title {
+  font-weight: 600;
+  color: #d9c9ff;
+  margin-top: 8px;
+  margin-bottom: 2px;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.mailpilot-panel-title:first-child {
+  margin-top: 0;
+}
+
+.mailpilot-panel p,
+.mailpilot-panel ul {
+  margin: 0 0 4px 0;
+  line-height: 1.4;
+}
+
+.mailpilot-panel ul {
+  padding-left: 18px;
+}
+
+/* Loading state: subtle pulse on the primary button while a request is in flight */
+.mailpilot-btn-primary:disabled {
+  animation: mailpilot-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes mailpilot-pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 0.85; }
+}

@@ -1,0 +1,105 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap");
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Design tokens
+   Palette: deep violet-black surface, indigo/violet signal gradient
+   (kept consistent with the Chrome extension's toolbar branding),
+   a single cyan accent reserved for data/telemetry moments only.
+------------------------------------------------------------------ */
+@theme {
+  --color-ink: #0b0714;
+  --color-surface: #150f24;
+  --color-surface-2: #1c1530;
+  --color-line: rgba(255, 255, 255, 0.08);
+  --color-line-strong: rgba(168, 122, 255, 0.35);
+  --color-ash: #a599c9;
+  --color-fog: #ded6f5;
+  --color-paper: #f5f3ff;
+  --color-violet: #8b5cf6;
+  --color-indigo: #6366f1;
+  --color-cyan: #22d3ee;
+  --color-coral: #fb7185;
+
+  --font-display: "Space Grotesk", ui-sans-serif, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(139, 92, 246, 0.35);
+}
+
+.glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+  border: 1px solid var(--color-line);
+  backdrop-filter: blur(14px);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #a78bfa 0%, #818cf8 60%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gradient-btn {
+  background: linear-gradient(135deg, var(--color-violet) 0%, var(--color-indigo) 100%);
+  box-shadow: 0 8px 28px -8px rgba(124, 58, 237, 0.65);
+}
+
+@keyframes dash-travel {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.flight-path {
+  stroke-dasharray: 6 10;
+  stroke-dashoffset: 400;
+  animation: dash-travel 3.2s linear infinite;
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.float {
+  animation: float-y 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flight-path,
+  .float {
+    animation: none;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-violet);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface-2);
+  border-radius: 999px;
+}
