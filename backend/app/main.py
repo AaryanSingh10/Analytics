@@ -105,10 +105,18 @@ async def root() -> dict:
 @app.get("/health", tags=["Health"])
 async def health() -> dict:
     """Readiness check — also reports whether a Gemini API key is configured."""
+    try:
+        from importlib.metadata import version as _pkg_version
+
+        sdk_version = _pkg_version("google-genai")
+    except Exception:  # noqa: BLE001 - never let a version lookup break /health
+        sdk_version = "unknown"
+
     return {
         "status": "ok",
         "gemini_configured": bool(settings.gemini_api_key),
         "model": settings.gemini_model,
+        "google_genai_sdk_version": sdk_version,
     }
 
 

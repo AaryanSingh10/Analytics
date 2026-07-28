@@ -26,7 +26,11 @@ class Settings(BaseSettings):
 
     # --- Gemini AI ---
     gemini_api_key: str = Field(default="", description="Google Gemini API key")
-    gemini_model: str = Field(default="gemini-2.0-flash", description="Gemini model name")
+    # gemini-2.0-flash was retired by Google on June 1, 2026. gemini-2.5-flash
+    # is Google's own recommended replacement and is confirmed supported by
+    # the Interactions API. If you want the newest generation instead, use
+    # "gemini-3.5-flash" (higher cost, no announced shutdown date as of writing).
+    gemini_model: str = Field(default="gemini-2.5-flash", description="Gemini model name")
     gemini_timeout_seconds: int = Field(default=30, description="Timeout for Gemini requests")
 
     # --- App ---
